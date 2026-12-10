@@ -9,7 +9,7 @@
     pipelineStages:["pipelineStages"],
     clientes:["clientes"]
   });
-  let preview=null,validated=false,processing=false;
+  let preview=null,validated=false,backupGenerated=false,processing=false;
   function cloud(){return window.CRMCloud}
   function message(text,error=false){
     const area=$("cleanup-feedback");if(!area)return;
@@ -27,7 +27,7 @@
     if(btn)btn.disabled=processing||!canProceed();
   }
   function clearPreview(){
-    preview=null;validated=false;
+    preview=null;validated=false;backupGenerated=false;
     $("cleanup-backup-verified").checked=false;
     $("cleanup-backup-verified").disabled=true;
     $("cleanup-backup-file").value="";
@@ -42,7 +42,8 @@
     processing=working;
     ["cleanup-category","cleanup-preview","cleanup-close","cleanup-cancel","cleanup-backup","cleanup-backup-file"].forEach(id=>{
       const el=$(id);if(!el)return;
-      if(id==="cleanup-backup" || id==="cleanup-backup-file")el.disabled=working||!preview||!!preview.blocked||preview.count===0;
+      if(id==="cleanup-backup" || id==="cleanup-backup-file")el.disabled=working||!preview||!!preview.blocked||preview.count===0||
+        (id==="cleanup-backup-file"&&!backupGenerated);
       else el.disabled=working;
     });
     update();
@@ -112,6 +113,7 @@
       await cloud().requireAdmin();
       if(typeof backupDados!=="function")throw new Error("Função de backup indisponível.");
       await backupDados();
+      backupGenerated=true;
       $("cleanup-backup-file").disabled=false;
       message("Agora selecione o JSON que acabou de baixar para verificar a integridade básica do arquivo. A confirmação não é automática.");
     }catch(e){message("Falha ao gerar backup: "+(e.message||e),true)}
@@ -119,11 +121,14 @@
   async function validateBackup(){
     validated=false;$("cleanup-backup-verified").disabled=true;
     $("cleanup-backup-verified").checked=false;update();
-    if(!preview)return;
+    if(!preview||!backupGenerated)return message("Gere um backup novo antes de validar o arquivo.",true);
     const file=$("cleanup-backup-file").files[0];if(!file)return;
     if(file.size>75*1024*1024)return message("Arquivo muito grande para esta verificação. Solicite revisão do backup.",true);
     try{
       const payload=JSON.parse(await file.text()),snapshot=payload?.dados||payload;
+      if(!payload.data || Math.abs(Date.now()-new Date(payload.data).getTime())>20*60*1000){
+        throw new Error("O backup não foi gerado nesta sessão de conferência (limite de 20 minutos).");
+      }
       for(const key of ["clientes","vendas","followups","apuracaoLinhas","apuracaoMetas","pipelineStages"]){
         if(!Array.isArray(snapshot?.[key]))throw new Error("O arquivo não contém a lista "+key+".");
         const live=(typeof db!=="undefined"&&db&&Array.isArray(db[key]))?db[key]:[];
@@ -148,13 +153,13 @@
       message("Operação concluída pelo servidor: "+Number(result?.deleted||0).toLocaleString("pt-BR")+
         " registros. Faça uma conferência antes de novas operações.");
       $("cleanup-preview-result").textContent="A limpeza foi processada. Os dados foram recarregados.";
-      preview=null;validated=false;
+      preview=null;validated=false;backupGenerated=false;
       $("cleanup-backup-verified").checked=false;
       $("cleanup-backup-verified").disabled=true;
       $("cleanup-phrase").value="";
       $("cleanup-phrase").disabled=true;
     }catch(e){
-      preview=null;validated=false;
+      preview=null;validated=false;backupGenerated=false;
       message("A exclusão NÃO foi confirmada. Não repita a ação sem conferir os registros no Supabase. Detalhe: "+
         (e.message||e),true);
       $("cleanup-preview-result").textContent="Estado da limpeza incerto ou rejeitado. Faça uma nova consulta antes de qualquer ação.";

@@ -133,6 +133,7 @@
         if(!Array.isArray(snapshot?.[key]))throw new Error("O arquivo não contém a lista "+key+".");
         const live=(typeof db!=="undefined"&&db&&Array.isArray(db[key]))?db[key]:[];
         if(snapshot[key].length!==live.length)throw new Error("Quantidade de "+key+" diferente da base carregada.");
+        if(JSON.stringify(snapshot[key])!==JSON.stringify(live))throw new Error("O conteúdo de "+key+" é diferente do que está carregado. Gere um novo backup.");
       }
       if(categoryCount(snapshot,preview.category)!==preview.count)throw new Error("Os totais não batem com a prévia do Supabase.");
       if(cloud()?.hasPendingChanges)throw new Error("Há alterações pendentes; refaça o procedimento.");

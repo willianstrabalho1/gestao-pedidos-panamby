@@ -647,9 +647,61 @@
     if (!recovered.replay && !blocked) offerLegacyImport();
     return recovered.state;
   }
+
+  // V40 — limpeza segura. Chamadas sempre autenticadas e revalidadas no servidor.
+  // A interface nunca recebe chaves privilegiadas nem exclui registros diretamente.
+  function ensureCleanupIdle() {
+    if (blocked || activeWrites || importing || localIsDirty() || readPending().length) {
+      throw new Error('Existem alterações locais, conflitos ou salvamentos pendentes. Resolva e sincronize antes de limpar dados.');
+    }
+  }
+  async function previewAdminCleanup(category) {
+    await requireAdmin();
+    ensureCleanupIdle();
+    // Atualiza o snapshot antes de o Administrador gerar um backup.
+    const { state, next } = await fetchAll(false);
+    ensureCleanupIdle();
+    currentRecords = next;
+    hooks.onUpdate(state);
+    const { data, error } = await client.rpc('crm_cleanup_preview_v40', { p_category: category });
+    if (error) throw new Error('A limpeza ainda não está habilitada no Supabase ou a prévia falhou: ' + error.message);
+    return data;
+  }
+  async function executeAdminCleanup(category, count, signature, confirmation) {
+    await requireAdmin();
+    ensureCleanupIdle();
+    if (!Number.isSafeInteger(count) || count < 1 || !/^[a-f0-9]{32}$/i.test(String(signature))) {
+      throw new Error('Prévia inválida. Refaça a consulta antes de excluir.');
+    }
+    importing = true; // bloqueia refresh automático durante o processo
+    renderNotice('Conferindo e executando a limpeza administrativa...', true);
+    try {
+      const { data, error } = await client.rpc('crm_cleanup_execute_v40', {
+        p_category: category,
+        p_expected_count: count,
+        p_expected_signature: signature,
+        p_confirmation: confirmation
+      });
+      if (error) throw error;
+      // Recarrega completamente a base após o servidor confirmar a operação.
+      const fresh = await fetchAll();
+      hooks.onUpdate(fresh);
+      scheduledRefresh = false; remoteEventExpected = false;
+      refreshButton(false);
+      renderNotice('Limpeza administrativa concluída • dados sincronizados');
+      return data;
+    } catch (e) {
+      scheduledRefresh = true;
+      renderNotice('Limpeza não confirmada: verifique no servidor antes de tentar novamente.', true);
+      throw e;
+    } finally {
+      importing = false;
+    }
+  }
   window.CRMCloud = {
     setup(nextHooks) { hooks = nextHooks; },
     load, persist, importBackup, requireAdmin,
+    previewAdminCleanup, executeAdminCleanup,
     async persistAdmin(state) { await requireAdmin(); return persist(state, true); },
     get role() { return activeRole; },
     get canDelete() { return activeRole === 'administrador' || activeRole === 'gerente'; },

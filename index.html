@@ -303,10 +303,12 @@
    </select>
    <div class="cleanup-actions"><button type="button" id="cleanup-preview" class="primary">1. Conferir registros no Supabase</button>
      <button type="button" id="cleanup-backup">2. Gerar backup JSON</button></div>
+   <label for="cleanup-backup-file">3. Selecione o JSON baixado para validar o backup</label>
+   <input type="file" id="cleanup-backup-file" accept=".json,application/json" disabled>
    <div id="cleanup-preview-result" class="cleanup-preview-result" role="status">Selecione a categoria e faça a consulta antes de continuar.</div>
    <label class="cleanup-confirm-row"><input type="checkbox" id="cleanup-backup-verified" disabled>
      <span>Baixei e conferi o arquivo de backup. Entendo que a restauração exige procedimentos adicionais e não é automática.</span></label>
-   <label for="cleanup-phrase">3. Digite a frase de confirmação exatamente como apresentada</label>
+   <label for="cleanup-phrase">4. Digite a frase de confirmação exatamente como apresentada</label>
    <input id="cleanup-phrase" type="text" autocomplete="off" spellcheck="false" placeholder="Frase exibida após a prévia" disabled>
    <div id="cleanup-feedback" role="alert" aria-live="polite"></div>
    <div class="cleanup-actions cleanup-actions-bottom">

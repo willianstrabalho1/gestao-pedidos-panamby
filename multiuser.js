@@ -654,6 +654,15 @@
     get role() { return activeRole; },
     get canDelete() { return activeRole === 'administrador' || activeRole === 'gerente'; },
     get busy() { return activeWrites > 0 || importing; },
-    get hasPendingChanges() { return blocked || activeWrites > 0 || localIsDirty(); }
+    get hasPendingChanges() { return blocked || activeWrites > 0 || localIsDirty(); },
+    async fetchAuditEvents(limit = 80) {
+      if (!activeUser || activeRole !== 'administrador') throw new Error('Apenas o Administrador pode consultar a auditoria.');
+      const size = Math.max(1, Math.min(100, Number(limit) || 80));
+      const { data, error } = await client.from('crm_audit_log')
+        .select('occurred_at,actor_id,kind,record_id,action')
+        .order('occurred_at', { ascending: false }).limit(size);
+      if (error) throw error;
+      return data || [];
+    }
   };
 })();

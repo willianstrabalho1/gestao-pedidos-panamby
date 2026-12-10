@@ -693,7 +693,7 @@ bind("pipeRep","onchange",()=>{pipePage=0;renderPipeline()});bind("pipeSort","on
 ["followClienteBusca","statusFollow","activityPriority","activityStage"].forEach(id=>bind(id,"oninput",()=>{followPage=0;renderFollow()}));bind("followRep","onchange",()=>{followPage=0;renderFollow()});
 ["buscaApuracao","filtroSupervisor","filtroAtingido"].forEach(id=>bind(id,"oninput",renderApuracao));
 
-function render(){fillSelectors();refreshSup();renderClientes();renderPipeline();renderFollow();renderApuracao();renderDashboard();checkNotifications()}
+function render(){fillSelectors();refreshSup();renderClientes();renderPipeline();renderFollow();renderApuracao();renderDashboard();checkNotifications();document.dispatchEvent(new CustomEvent("crm:data-updated"))}
 async function iniciarApp(){try{
 window.CRMCloud.setup({
   getLocal:()=>loadLocalDB(),

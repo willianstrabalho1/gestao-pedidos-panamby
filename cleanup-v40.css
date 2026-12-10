@@ -1,0 +1,32 @@
+/* Panamby V40 — painel de limpeza administrativa, isolado da navegação */
+.cleanup-overlay[hidden]{display:none!important}
+.cleanup-overlay{position:fixed;inset:0;z-index:2000000;background:#081a33c7;
+ display:grid;place-items:center;overflow:auto;padding:16px}
+.cleanup-panel{width:min(640px,100%);max-height:94vh;overflow-y:auto;background:#fff;
+ border-radius:19px;padding:24px;color:#182b4c;border:1px solid #d9e3f1;
+ box-shadow:0 30px 90px #06152f80;font-family:Segoe UI,system-ui,sans-serif}
+.cleanup-head{display:flex;gap:15px;align-items:flex-start;justify-content:space-between}
+.cleanup-head h2{font-size:22px;margin:0 0 7px;letter-spacing:-.4px}
+.cleanup-head p{font-size:13px;color:#5c6c86;line-height:1.5;margin:0 0 14px}
+.cleanup-head button{font-size:20px;background:#edf3fb;color:#233d64;padding:5px 11px}
+.cleanup-info{background:#eef5ff;border:1px solid #cbddf5;border-radius:12px;
+ padding:12px;font-size:12px;color:#244265;line-height:1.5;margin-bottom:15px}
+.cleanup-panel>label:not(.cleanup-confirm-row){display:block;font-size:12px;
+ font-weight:700;margin:13px 0 7px;color:#344862}
+.cleanup-panel>select,.cleanup-panel>input[type=text]{font-size:14px;
+ min-height:43px;width:100%;background:#fff;color:#142c4d;border:1px solid #c9d6e6}
+.cleanup-panel .cleanup-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px;align-items:center}
+.cleanup-panel .cleanup-actions button{min-height:40px}
+.cleanup-panel .cleanup-actions-bottom{justify-content:flex-end;margin-top:17px}
+.cleanup-panel .deletebtn{border:1px solid #e7b9b9}
+.cleanup-panel button:disabled{opacity:.45;cursor:not-allowed}
+.cleanup-preview-result{margin:15px 0;padding:12px;background:#f4f7fc;
+ border:1px solid #dce5f1;border-radius:11px;color:#34506d;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.cleanup-confirm-row{display:flex;align-items:flex-start;gap:9px;border:1px solid #e4d7b4;
+ border-radius:11px;padding:12px;background:#fff9ec;font-size:12px;line-height:1.5}
+.cleanup-confirm-row input{flex:0 0 18px;width:18px;height:18px;min-height:0;margin:1px 0 0;accent-color:#3854d8}
+#cleanup-feedback{min-height:19px;font-size:12px;color:#1c6654;line-height:1.5;overflow-wrap:anywhere;margin-top:9px}
+#cleanup-feedback[data-error=true]{color:#a33d3d}
+#cleanup-backup-file{width:100%;margin-top:9px;font-size:12px}
+#cleanup-backup-file:disabled{opacity:.5}
+@media(max-width:600px){.cleanup-panel{padding:17px}.cleanup-panel .cleanup-actions button{width:100%}}

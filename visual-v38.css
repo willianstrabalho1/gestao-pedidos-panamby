@@ -174,3 +174,51 @@ button:focus-visible,.nav:focus-visible,a:focus-visible{
   .nav,button,input,select,textarea,.card,.client,.sale{transition:none}
   .live-badge,.ticker-track{animation:none}
 }
+
+/* Identidade oficial da Panamby e detalhes interativos — V38.1 */
+.brand-lockup{
+  display:flex;align-items:center;justify-content:center;
+  min-height:89px;margin:0 0 14px;padding:12px 10px;
+  background:#fff;border-radius:15px;
+  box-shadow:0 8px 22px #040e2240;
+}
+.brand-logo{display:block;width:100%;max-width:204px;height:auto;object-fit:contain}
+.brand-hero{
+  position:relative;isolation:isolate;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;flex-wrap:wrap;
+  overflow:hidden;min-height:154px;margin:0 0 16px;
+  background:linear-gradient(112deg,#102e56 0%,#183c70 56%,#3159cf 100%);
+  border:1px solid #345c98;border-radius:19px;padding:24px 26px;
+  color:#fff;box-shadow:0 10px 34px #142e4d1f;
+}
+.brand-hero::after{
+  content:"";pointer-events:none;position:absolute;inset:-45px -60px -45px auto;
+  width:min(52%,550px);background:url("brand-panamby.svg") center/contain no-repeat;
+  opacity:.08;mix-blend-mode:screen;z-index:-1;
+}
+.brand-hero-content{min-width:0;max-width:470px}
+.brand-eyebrow{display:block;letter-spacing:.15em;font-size:10px;font-weight:800;color:#b3dafa;margin:0 0 8px}
+.brand-hero h3{font-size:clamp(22px,2.5vw,30px);line-height:1.15;letter-spacing:-.7px;margin:0 0 10px;color:#fff}
+.brand-hero p{max-width:430px;font-size:13px;line-height:1.55;color:#daeafc;margin:0}
+.brand-quick-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;position:relative;z-index:2}
+.brand-quick-actions button{
+  min-height:42px;border:1px solid #ffffff70;background:#ffffff20;color:#fff;
+  border-radius:11px;padding:10px 13px;font-size:12px;font-weight:750;
+  box-shadow:0 5px 14px #001b3818;backdrop-filter:blur(7px)
+}
+.brand-quick-actions button:hover{background:#ffffff34;filter:none;box-shadow:0 6px 17px #001b382e;transform:translateY(-2px)}
+/* Ripple é gerado no navegador e não altera a lógica dos formulários */
+button,.nav{position:relative;overflow:hidden}
+.v38-ripple{position:absolute;pointer-events:none;z-index:5;transform:translate(-50%,-50%) scale(0);
+  border-radius:50%;background:currentColor;opacity:.16;animation:v38-ripple .55s ease-out forwards}
+@keyframes v38-ripple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+@media(max-width:1100px){.brand-hero{align-items:flex-start}.brand-quick-actions{width:100%}}
+@media(max-width:600px){
+ .brand-lockup{min-height:78px;margin-bottom:10px}
+ .brand-logo{max-width:185px}
+ .brand-hero{padding:20px 16px;border-radius:16px;gap:17px}
+ .brand-hero::after{width:75%;opacity:.055}
+ .brand-quick-actions{gap:7px}
+ .brand-quick-actions button{flex:1 1 calc(50% - 8px)}
+}
+@media(prefers-reduced-motion:reduce){.v38-ripple{animation:none;display:none}.brand-quick-actions button:hover{transform:none}}

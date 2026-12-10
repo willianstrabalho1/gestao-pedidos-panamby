@@ -1,0 +1,113 @@
+
+/* CRM Panamby V39 — funcionalidades opt-in, independentes do Supabase */
+#crm-menu-toggle{display:flex;align-items:center;gap:8px;margin:5px 0 13px;width:100%;
+ background:#ffffff16;color:#eef5ff;border:1px solid #ffffff33;border-radius:11px;font-size:12px}
+#crm-menu-toggle:hover{background:#ffffff25}
+#crm-menu-toggle span{font-weight:650}
+#crm-v39-root{max-width:1550px}
+.v39-welcome{background:linear-gradient(114deg,#142a50,#254d88);color:#fff;border-radius:18px;
+ padding:22px 25px;margin-bottom:18px;box-shadow:0 12px 25px #142c541a}
+.v39-welcome h3{font-size:22px;margin:3px 0 8px}
+.v39-welcome p{color:#d7e6fb;font-size:13px;line-height:1.5;margin:0}
+.v39-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.v39-panel{border:1px solid #dce5f1;border-radius:17px;background:#ffffffee;min-width:0;
+ box-shadow:0 6px 18px #0d21480a;padding:19px;color:#172238}
+.v39-panel.wide{grid-column:1/-1}
+.v39-panel header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.v39-panel h3{font-size:16px;letter-spacing:-.2px;margin:0}
+.v39-description{font-size:12px;color:#64758b;line-height:1.55;margin:5px 0 12px}
+.v39-inline{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.v39-input{max-width:100%;border:1px solid #c6d5e6;border-radius:10px;padding:11px;font:inherit;min-width:0}
+.v39-search{width:100%}
+.v39-results{display:grid;gap:6px;max-height:330px;overflow:auto;margin-top:11px}
+.v39-result{display:flex;justify-content:space-between;text-align:left;align-items:center;gap:10px;
+ padding:10px 12px;background:#f6f9ff;border:1px solid #e1e9f4;border-radius:10px;
+ font-size:12px;color:#172f52;min-width:0}
+.v39-result:hover{background:#ebf2ff}
+.v39-result strong{display:block;font-size:12px;overflow-wrap:anywhere}
+.v39-result span{display:block;font-size:11px;color:#687994;margin-top:3px}
+.v39-note{color:#6b7b93;font-size:12px;margin-top:7px}
+.v39-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.v39-stat{background:#f2f6fc;border-radius:12px;padding:11px;border:1px solid #e2eaf5}
+.v39-stat strong{display:block;font-size:19px;color:#193e73;font-variant-numeric:tabular-nums}
+.v39-stat span{font-size:11px;color:#62738d}
+.v39-list{display:grid;gap:7px;max-height:300px;overflow-y:auto}
+.v39-list-item{background:#f7faff;border:1px solid #e3ebf6;border-radius:11px;
+ display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;min-width:0}
+.v39-list-item b{font-size:12px;overflow-wrap:anywhere}
+.v39-list-item small{display:block;font-size:11px;color:#667993;margin-top:3px}
+.v39-list-item button,.v39-action{background:#e8efff;color:#274d8c;border:1px solid #cddcfc;
+ border-radius:9px;padding:8px 10px;font-size:12px;font-weight:700}
+.v39-action.primary{background:#3854d8;color:#fff;border-color:#3854d8}
+.v39-list-item button:hover,.v39-action:hover{background:#dce8ff}
+.v39-action.primary:hover{background:#2e49c3}
+.v39-report-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.v39-report-table{width:100%;border-collapse:collapse;font-size:12px}
+.v39-report-table th{text-align:left;color:#546784;background:#eff4fb}
+.v39-report-table td,.v39-report-table th{padding:10px 9px;border-bottom:1px solid #e2e9f4}
+.v39-report-table td:nth-child(n+2){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.v39-report-scroll{max-height:340px;overflow:auto}
+.v39-field{display:grid;gap:4px;min-width:160px;font-size:12px;font-weight:600;color:#384b64}
+.v39-field input,.v39-field select{min-height:38px}
+.v39-field input[type=range]{padding:0;accent-color:#3854d8;border:0}
+.v39-status{display:flex;align-items:center;gap:8px;padding:12px;border-radius:12px;
+ background:#eff7ff;border:1px solid #cae1f8;font-size:12px;color:#203c62;overflow-wrap:anywhere}
+.v39-dot{width:9px;height:9px;border-radius:50%;background:#8b9eb3;flex:0 0 auto}
+.v39-dot.good{background:#158653}.v39-dot.warn{background:#d59312}.v39-dot.bad{background:#bb4545}
+.v39-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.v39-hidden{display:none!important}
+.v39-dialog{position:fixed;inset:0;z-index:10010;display:grid;place-items:center;
+ background:#0a1b38ad;padding:15px}
+.v39-dialog[hidden]{display:none!important}
+.v39-dialog-card{width:min(690px,100%);max-height:90vh;overflow:auto;background:#fff;color:#162a4b;
+ border-radius:19px;padding:23px;box-shadow:0 24px 90px #04163257}
+.v39-dialog-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:14px}
+.v39-dialog-top h3{margin:0}.v39-dialog-top button{font-size:18px;padding:5px 11px;background:#eef3fa}
+.v39-dialog-section{border-top:1px solid #e1e8f2;padding-top:13px;margin-top:13px}
+.v39-dialog-section h4{margin:0 0 8px}
+.v39-dialog-section p{margin:5px 0;font-size:12px;color:#50637d;overflow-wrap:anywhere}
+body.crm-sidebar-collapsed .app{grid-template-columns:77px minmax(0,1fr)}
+body.crm-sidebar-collapsed aside{padding:17px 9px}
+body.crm-sidebar-collapsed aside .brand-lockup{padding:6px;min-height:41px;margin-bottom:9px}
+body.crm-sidebar-collapsed aside .brand-logo{width:100%;min-width:0}
+body.crm-sidebar-collapsed #crm-menu-toggle{font-size:18px;justify-content:center}
+body.crm-sidebar-collapsed #crm-menu-toggle span{display:none}
+body.crm-sidebar-collapsed aside .nav{font-size:0;text-align:center;padding:11px 2px}
+body.crm-sidebar-collapsed aside .nav::before{content:attr(data-v39-icon);font-size:19px}
+body.crm-sidebar-collapsed #crm-cloud-bar{overflow:hidden;font-size:0;padding:7px 3px}
+body.crm-sidebar-collapsed #crm-cloud-bar>*{display:none}
+body.crm-sidebar-collapsed #crm-cloud-bar::before{content:"☁️";font-size:19px;display:block;text-align:center}
+body.crm-compact .card,body.crm-compact .client,body.crm-compact .sale{padding:11px}
+body.crm-compact .v39-panel{padding:13px}
+body.crm-theme-dark{color:#e8eef9;background-color:#111b2d;
+ background-image:linear-gradient(rgba(14,26,45,.94),rgba(14,26,45,.95)),url("brand-panamby.svg")}
+body.crm-theme-dark .app>main>header,body.crm-theme-dark .card,body.crm-theme-dark .client,body.crm-theme-dark .sale,
+body.crm-theme-dark .v39-panel,body.crm-theme-dark .v39-dialog-card{background:#1d2c45;color:#ebf3ff;border-color:#31435c}
+body.crm-theme-dark input,body.crm-theme-dark select,body.crm-theme-dark textarea{background:#22334e;color:#f1f6ff;border-color:#4a607b}
+body.crm-theme-dark .muted,body.crm-theme-dark .v39-note,body.crm-theme-dark .v39-description{color:#b1c0d2}
+body.crm-theme-dark .v39-result,body.crm-theme-dark .v39-list-item,
+body.crm-theme-dark .v39-stat,body.crm-theme-dark .v39-status{background:#293c58;color:#ecf3ff;border-color:#3b5373}
+body.crm-theme-dark .v39-stat strong,body.crm-theme-dark .v39-result strong{color:#ecf3ff}
+body.crm-theme-dark .v39-result span,body.crm-theme-dark .v39-list-item small,body.crm-theme-dark .v39-stat span{color:#b7c7da}
+body.crm-theme-dark .v39-report-table th{background:#263954;color:#e0eaf7}
+body.crm-theme-dark .v39-report-table td,body.crm-theme-dark .v39-report-table th{border-color:#3b4d69}
+body.crm-theme-dark .v39-dialog-section{border-color:#3b4d69}
+@media(max-width:950px){
+ .v39-grid{grid-template-columns:1fr}
+ .v39-panel.wide{grid-column:auto}
+ .v39-report-grid{grid-template-columns:1fr}
+ body.crm-sidebar-collapsed .app{grid-template-columns:minmax(0,1fr)}
+ body.crm-sidebar-collapsed aside{padding:14px}
+ body.crm-sidebar-collapsed aside .nav{font-size:12px;text-align:left;padding:9px 10px}
+ body.crm-sidebar-collapsed aside .nav::before{content:none}
+ body.crm-sidebar-collapsed #crm-cloud-bar{font-size:13px;padding:11px}
+ body.crm-sidebar-collapsed #crm-cloud-bar>*{display:revert}
+ body.crm-sidebar-collapsed #crm-cloud-bar::before{content:none}
+ #crm-menu-toggle{display:none}
+}
+@media(max-width:580px){
+ .v39-panel{padding:13px}
+ .v39-welcome{padding:16px}
+ .v39-stat-grid{grid-template-columns:1fr 1fr}
+ .v39-report-table{min-width:490px}
+}

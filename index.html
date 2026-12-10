@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="multiuser.css?v=admin-backup-1">
 <link rel="stylesheet" href="visual-v38.css?v=38.2">
 <link rel="stylesheet" href="crm-v39.css?v=39.0">
+<link rel="stylesheet" href="cleanup-v40.css?v=40.0">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
@@ -278,10 +279,41 @@
     <button onclick="$('restoreFile').click()">♻️ Importar backup inicial</button>
     <input type="file" id="restoreFile" accept=".json" style="display:none" onchange="restaurarBackup(event)">
     <button onclick="exportExcel()">📗 Exportar Excel</button>
-    <button class="deletebtn" disabled title="Desativado para proteger o banco compartilhado">🗑️ Limpar tudo</button>
+    <button class="deletebtn" type="button" data-admin-only onclick="openSafeCleanup()">🛡️ Limpeza segura</button>
   </div>
 </section>
 </main>
+</div>
+
+<div id="crm-cleanup-overlay" class="cleanup-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="cleanup-title" data-admin-only aria-hidden="true">
+ <div class="cleanup-panel">
+   <div class="cleanup-head">
+     <div><h2 id="cleanup-title">🛡️ Limpeza segura do CRM</h2><p>Área exclusiva do Administrador. Esta operação pode excluir dados compartilhados de toda a equipe.</p></div>
+     <button type="button" id="cleanup-close" aria-label="Fechar">×</button>
+   </div>
+   <div class="cleanup-info">Não existe opção de apagar tudo de uma só vez. Escolha somente uma categoria e confira a quantidade diretamente no Supabase.</div>
+   <label for="cleanup-category">Categoria de registros</label>
+   <select id="cleanup-category">
+     <option value="">Selecione uma categoria...</option>
+     <option value="vendas">Vendas</option>
+     <option value="apuracao">Apuração de metas (linhas e totais)</option>
+     <option value="followups">Follow-ups e atividades</option>
+     <option value="pipelineStages">Etapas e negociações do Pipeline</option>
+     <option value="clientes">Clientes (bloqueado se houver vínculos)</option>
+   </select>
+   <div class="cleanup-actions"><button type="button" id="cleanup-preview" class="primary">1. Conferir registros no Supabase</button>
+     <button type="button" id="cleanup-backup">2. Gerar backup JSON</button></div>
+   <div id="cleanup-preview-result" class="cleanup-preview-result" role="status">Selecione a categoria e faça a consulta antes de continuar.</div>
+   <label class="cleanup-confirm-row"><input type="checkbox" id="cleanup-backup-verified" disabled>
+     <span>Baixei e conferi o arquivo de backup. Entendo que a restauração exige procedimentos adicionais e não é automática.</span></label>
+   <label for="cleanup-phrase">3. Digite a frase de confirmação exatamente como apresentada</label>
+   <input id="cleanup-phrase" type="text" autocomplete="off" spellcheck="false" placeholder="Frase exibida após a prévia" disabled>
+   <div id="cleanup-feedback" role="alert" aria-live="polite"></div>
+   <div class="cleanup-actions cleanup-actions-bottom">
+     <button type="button" id="cleanup-cancel">Cancelar</button>
+     <button type="button" id="cleanup-execute" class="deletebtn" disabled>Excluir somente a categoria selecionada</button>
+   </div>
+ </div>
 </div>
 
 <div class="modal" id="followModal"><div class="modalbox wide-modal">
@@ -451,5 +483,6 @@
 <script src="app.js?v=admin-backup-1"></script>
 <script src="visual-v38.js?v=38.1" defer></script>
 <script src="crm-v39.js?v=39.0" defer></script>
+<script src="cleanup-v40.js?v=40.0" defer></script>
 </body>
 </html>

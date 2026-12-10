@@ -111,3 +111,10 @@ body.crm-theme-dark .v39-dialog-section{border-color:#3b4d69}
  .v39-stat-grid{grid-template-columns:1fr 1fr}
  .v39-report-table{min-width:490px}
 }
+
+/* Controle local da intensidade da marca d'água */
+body:not(.crm-theme-dark){
+  background-image:linear-gradient(rgba(244,247,251,var(--crm-overlay,.87)),rgba(244,247,251,var(--crm-overlay,.88))),url("brand-panamby.svg");
+}
+.v39-panel[hidden],#crm-v39-root[hidden]{display:none!important}
+.v39-list-item button:focus-visible,.v39-result:focus-visible,.v39-action:focus-visible{outline:3px solid #8ba8ff;outline-offset:2px}
